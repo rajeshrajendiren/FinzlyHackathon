@@ -1,0 +1,127 @@
+.trade { display: grid; gap: 1rem; }
+.auth-card { max-width: 420px; margin: 2rem auto; }
+.auth-card .card-body { position: relative; }
+
+.field { margin-bottom: 0.75rem; }
+.field.inline { display: flex; align-items: center; gap: 0.5rem; }
+.control { width: 100%; padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; }
+.arrow { color: #6b7280; }
+.control.ccy { min-width: 120px; }
+
+/* Stacking / overlapping effect */
+.stack { position: relative; padding-top: 0.5rem; }
+.overlap { position: relative; }
+.stack .overlap:nth-child(1) { z-index: 3; transform: translateY(0); }
+.stack .overlap:nth-child(2) { z-index: 2; transform: translateY(-10px); }
+.stack .overlap:nth-child(3) { z-index: 1; transform: translateY(-20px); }
+
+.stack .overlap { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.stack .overlap:focus-within { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.swap {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.swap:hover { background: #eef2ff; }
+.swap:active { transform: scale(0.96); }
+.swap.busy .icon { animation: spin 0.4s linear infinite; }
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(180deg); }
+}
+
+/* fancy currency option preview using emoji prefix */
+.control.ccy option[value='USD']::before { content: '🇺🇸 '; }
+.control.ccy option[value='EUR']::before { content: '🇪🇺 '; }
+.control.ccy option[value='GBP']::before { content: '🇬🇧 '; }
+.control.ccy option[value='JPY']::before { content: '🇯🇵 '; }
+.control.ccy option[value='INR']::before { content: '🇮🇳 '; }
+.control.ccy option[value='AUD']::before { content: '🇦🇺 '; }
+.control.ccy option[value='CAD']::before { content: '🇨🇦 '; }
+.control.ccy option[value='CHF']::before { content: '🇨🇭 '; }
+.control.ccy option[value='NZD']::before { content: '🇳🇿 '; }
+
+label {
+  color: #333;
+}
+
+select, input {
+  padding: 0.5rem;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.pair .sep { color: #9ca3af; }
+
+.btn-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.btn-group button {
+  background: #fff;
+  border: 0;
+  padding: 0.5rem 0.9rem;
+}
+
+.btn-group button.active { background: #e6f7f1; color: #065f46; }
+
+.hint { color: #6b7280; font-size: 0.9rem; margin: 0.25rem 0 0.75rem; }
+
+.actions { margin-top: 0.5rem; display: flex; gap: 0.5rem; }
+.block { width: 100%; }
+.actions .primary, .primary { background: var(--primary); color: #fff; }
+.actions .ghost { background: #fff; border: 1px solid var(--border); color: #374151; }
+
+.input-currency {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.input-currency .prefix,
+.input-currency .suffix {
+  padding: 0.5rem 0.6rem;
+  color: #4b5563;
+}
+
+.input-currency input,
+.input-currency select {
+  border: 0;
+  outline: none;
+  padding: 0.6rem 0.4rem;
+}
+
+.link {
+  background: transparent;
+  color: var(--primary);
+  border: 0;
+  text-decoration: underline;
+}
+
+.note { color: #374151; font-size: 0.9rem; text-align: center; margin-top: 0.75rem; }
+.note .num { font-variant-numeric: tabular-nums; }
+
+.error {
+  color: #b00020;
+}
+
+

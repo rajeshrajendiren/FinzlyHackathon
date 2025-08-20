@@ -1,0 +1,56 @@
+<div class="auth-card card">
+  <div class="card-body">
+    <h3 class="title" style="margin-top: 0;">Spot Trade</h3>
+  <div class="pair">
+    <span class="badge primary">{{ base() }}</span>
+    <span class="sep">/</span>
+    <span class="badge primary">{{ quote() }}</span>
+  </div>
+
+    <div class="stack">
+      <div class="field inline overlap">
+        <input class="control" type="number" min="0" step="0.01"
+               [ngModel]="amount()" (ngModelChange)="amount.set($event)"
+               [placeholder]="'Amount in ' + base()" />
+      </div>
+
+      <div class="field inline overlap">
+        <select class="control ccy" [ngModel]="base()" (ngModelChange)="base.set($event); refreshRate()">
+          @for (s of symbols(); track s) { <option [value]="s">{{ s }}</option> }
+        </select>
+        <button type="button" class="swap" [class.busy]="swapping()" (click)="swap()" aria-label="Swap">
+          <span class="icon">⇄</span>
+        </button>
+        <select class="control ccy" [ngModel]="quote()" (ngModelChange)="quote.set($event); refreshRate()">
+          @for (s of symbols(); track s) { <option [value]="s">{{ s }}</option> }
+        </select>
+      </div>
+
+      <div class="field overlap">
+        <div class="btn-group">
+          <button type="button" [class.active]="side() === 'BUY'" (click)="side.set('BUY')">Buy</button>
+          <button type="button" [class.active]="side() === 'SELL'" (click)="side.set('SELL')">Sell</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">{{ formatRate() }}</div>
+
+  <div class="row">
+    <label>Rate</label>
+    <span>{{ rate() ?? '—' }} {{ quote() }}/{{ base() }}</span>
+    <button type="button" (click)="refreshRate()">Refresh</button>
+  </div>
+
+    <button class="primary block"
+            [disabled]="placing() || !rate()"
+            (click)="submit()">Continue</button>
+
+    <div class="note">
+      You pay {{ totalToPay() | number : '1.2-2' }} {{ base() }} · Recipient gets {{ quoteAmount() | number : '1.2-6' }} {{ quote() }}
+    </div>
+    <p class="error" *ngIf="error()">{{ error() }}</p>
+  </div>
+</div>
+
+
